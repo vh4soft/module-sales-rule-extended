@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!-- Vh4soft/SalesRuleExtended/etc/webapi.xml -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+
+    <!-- GET by ruleId -->
+    <route url="/V1/salesRules/extended/:ruleId" method="GET">
+        <service class="Vh4soft\SalesRuleExtended\Api\RuleExtendedRepositoryInterface"
+                 method="getByRuleId"/>
+        <resources>
+            <resource ref="Magento_SalesRule::quote"/>
+        </resources>
+    </route>
+
+    <!-- GET list -->
+    <route url="/V1/salesRules/extended/search" method="GET">
+        <service class="Vh4soft\SalesRuleExtended\Api\RuleExtendedRepositoryInterface"
+                 method="getList"/>
+        <resources>
+            <resource ref="Magento_SalesRule::quote"/>
+        </resources>
+    </route>
+
+    <!-- POST create -->
+    <route url="/V1/salesRules/extended" method="POST">
+        <service class="Vh4soft\SalesRuleExtended\Api\RuleExtendedRepositoryInterface"
+                 method="save"/>
+        <resources>
+            <resource ref="Magento_SalesRule::quote"/>
+        </resources>
+    </route>
+
+    <!-- PUT update -->
+    <route url="/V1/salesRules/extended/:ruleId" method="PUT">
+        <service class="Vh4soft\SalesRuleExtended\Api\RuleExtendedRepositoryInterface"
+                 method="save"/>
+        <resources>
+            <resource ref="Magento_SalesRule::quote"/>
+        </resources>
+    </route>
+
+    <!-- DELETE -->
+    <route url="/V1/salesRules/extended/:ruleId" method="DELETE">
+        <service class="Vh4soft\SalesRuleExtended\Api\RuleExtendedRepositoryInterface"
+                 method="deleteByRuleId"/>
+        <resources>
+            <resource ref="Magento_SalesRule::quote"/>
+        </resources>
+    </route>
+
+</routes>

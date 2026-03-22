@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Vh4soft\SalesRuleExtended\Api\RuleExtendedRepositoryInterface"
+                type="Vh4soft\SalesRuleExtended\Model\RuleExtendedRepository"/>
+    <preference for="Vh4soft\SalesRuleExtended\Api\Data\RuleExtendedDataInterface"
+                type="Vh4soft\SalesRuleExtended\Model\RuleExtendedData"/>
+    <preference for="Vh4soft\SalesRuleExtended\Api\Data\RuleExtendedSearchResultInterface"
+                type="Vh4soft\SalesRuleExtended\Model\RuleExtendedSearchResult" />
+    <type name="Magento\SalesRule\Api\RuleRepositoryInterface">
+        <plugin name="vh4soft_rule_extended_plugin"
+                type="Vh4soft\SalesRuleExtended\Plugin\RuleRepositoryPlugin"
+                sortOrder="100"
+        />
+    </type>
+    <type name="Magento\SalesRule\Model\Validator">
+        <plugin name="vh4soft_on_mobile_rule_extended_validator_plugin"
+                type="Vh4soft\SalesRuleExtended\Plugin\OnMobileRuleValidator"
+                sortOrder="100"
+        />
+    </type>
+</config>
